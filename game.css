@@ -1,0 +1,53 @@
+/* Game appearance only. Keep gameplay behaviour and item data separate.
+   Future frames can use --game-frame-border / --game-frame-shadow without
+   changing artwork, controls, hit areas or game state. Default: no frame. */
+.game-section {
+  --game-frame-border: 0 solid transparent;
+  --game-frame-shadow: none;
+  --game-radius: 28px;
+  --game-title-top: 42%;
+  --game-title-size: 6.6cqw;
+  --game-start-top: 69%;
+  --game-start-width: 30%;
+  --game-progress-bottom: 4.8%;
+  --game-progress-width: 36%;
+  --game-progress-surface: rgb(255 248 239 / 65%);
+}
+
+.game-section{padding:clamp(14px,1.8vw,28px);scroll-margin-top:18px}
+.game-area{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;width:100%;aspect-ratio:16/9;border:0;border-radius:var(--game-radius);background:#c3eafa;box-shadow:none;scroll-margin-top:18px}
+.game-area::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border:var(--game-frame-border);border-radius:inherit;box-shadow:var(--game-frame-shadow)}
+.game-area:focus-visible{outline:3px solid #6141b7;outline-offset:5px}
+.game-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.game-welcome{position:absolute;inset:0;text-align:center;color:var(--purple)}
+.game-title{position:absolute;top:var(--game-title-top);left:50%;width:max-content;max-width:58%;margin:0;transform:translate(-50%,-50%) rotate(-3deg);font-family:Nunito,'Segoe UI',sans-serif;font-size:var(--game-title-size);font-weight:1000;line-height:1.15;letter-spacing:-.12cqw;white-space:nowrap;isolation:isolate;color:var(--purple);-webkit-text-stroke:.18cqw var(--cream);paint-order:stroke fill;text-shadow:0 .3cqw 0 #39237d,0 .55cqw .5cqw #39237d35}
+.game-title::before{content:"";position:absolute;z-index:-1;inset:-45% -10%;background:radial-gradient(ellipse,#ffe27a70,transparent 68%);pointer-events:none}
+.game-title-rays{position:absolute;inset:0;pointer-events:none}
+.game-title-rays span{position:absolute;display:block;width:.65cqw;height:2cqw;border-radius:1cqw;background:#ffdb67}
+.game-title-rays span:nth-child(1){left:-1.6cqw;top:-.5cqw;transform:rotate(-42deg)}
+.game-title-rays span:nth-child(2){left:-2.5cqw;top:1.4cqw;transform:rotate(-76deg)}
+.game-title-rays span:nth-child(3){right:-1.6cqw;top:-.5cqw;transform:rotate(42deg)}
+.game-title-rays span:nth-child(4){right:-2.5cqw;top:1.4cqw;transform:rotate(76deg)}
+.game-start.yellow{position:absolute;top:var(--game-start-top);left:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;justify-content:center;gap:1.5cqw;width:var(--game-start-width);min-height:6.7cqw;padding:1.4cqw 1.8cqw;border-radius:999px;color:var(--purple);font-size:2.85cqw;font-weight:1000;line-height:1.15;box-shadow:inset 0 2px 4px #fff7c0,0 .4cqw 0 #e7b84999,0 1.3cqw 1.7cqw #80582126;transition:transform .18s,box-shadow .18s}
+.game-start.yellow:hover{transform:translate(-50%,calc(-50% - 3px));box-shadow:inset 0 2px 4px #fff7c0,0 .5cqw 0 #e7b84999,0 1.5cqw 2cqw #80582130}
+.game-start.yellow:active{transform:translate(-50%,calc(-50% + 2px));box-shadow:inset 0 2px 4px #fff7c0,0 .16cqw 0 #e7b84999,0 .5cqw 1cqw #80582126}
+.game-start-icon{width:2.9cqw;height:3.4cqw;flex:none;fill:currentColor}
+.game-progress{position:absolute;bottom:var(--game-progress-bottom);left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:1.1cqw;width:var(--game-progress-width);min-height:3.6cqw;margin:0;padding:.4cqw 1.2cqw;list-style:none;border:1px solid #fffdf550;border-radius:999px;background:var(--game-progress-surface);box-shadow:0 .4cqw 1.1cqw #80582114;color:var(--purple)}
+.game-progress li{display:flex;align-items:center;gap:.8cqw;white-space:nowrap;font-size:1.2cqw;font-weight:900}
+.game-progress li+li::before{content:"";width:2.4cqw;height:.25cqw;margin-right:.3cqw;border-radius:8px;background:#d7d0cc}
+.game-progress-number{display:grid;place-items:center;flex:none;width:2.6cqw;height:2.6cqw;border-radius:50%;background:transparent;font-weight:1000}
+.game-progress [aria-current="step"] .game-progress-number{background:linear-gradient(#ffe99b,#ffdf77)}
+.hero-actions>a.yellow{display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:700px) and (pointer:coarse){
+  .game-section{padding:12px}
+  .game-area{aspect-ratio:4/5;border-radius:22px;background:linear-gradient(#c3eafa 20%,#f4e1c6 65%,#f7e9d5)}
+  .game-art{height:auto;aspect-ratio:16/9;object-fit:contain}
+  .game-title{top:54%;max-width:90%;font-size:9cqw;letter-spacing:-.15cqw;-webkit-text-stroke:.25cqw var(--cream)}
+
+  .game-start.yellow{top:70%;width:77%;min-height:52px;padding:14px 20px;gap:3cqw;font-size:5.4cqw}
+  .game-start-icon{width:5cqw;height:6cqw}
+  .game-progress{bottom:5%;width:94%;min-height:42px;padding:7px 9px;gap:1.8cqw}
+  .game-progress li{gap:1.5cqw;font-size:3.1cqw}
+  .game-progress li+li::before{width:3cqw;height:2px;margin-right:.5cqw}
+  .game-progress-number{width:6.4cqw;height:6.4cqw}
+}

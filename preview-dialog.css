@@ -1,0 +1,30 @@
+/* Viewport-sized storyboard viewer; controls stay visible below the artwork. */
+#preview.shot-dialog{width:min(1400px,calc(100vw - 40px));height:min(860px,calc(100dvh - 48px));max-height:calc(100dvh - 48px);padding:18px 24px;border-radius:26px;overflow:hidden;box-sizing:border-box}
+#preview.shot-dialog[open]{display:flex;flex-direction:column;gap:0}
+#preview.shot-dialog .dialog-heading{flex:none;margin:0 0 6px;min-height:38px}
+#preview.shot-dialog .dialog-heading h2{font-size:clamp(24px,2.2vw,32px);line-height:1.15}
+#preview.shot-dialog .close{font-size:22px;padding:0 5px}
+#preview.shot-dialog .shot-description{flex:none;margin:0 0 10px;font-size:14px;line-height:1.35}
+#preview.shot-dialog .shot-image{flex:1 1 0;min-height:0;height:0;max-height:none;width:100%;object-fit:contain}
+#preview.shot-dialog .shot-controls{flex:none;margin-top:10px;font-size:15px;min-height:38px;gap:10px}
+#preview.shot-dialog .shot-controls button{padding:8px 16px;min-height:38px}
+#preview.shot-dialog .shot-picker{flex:none;margin-top:8px;gap:9px;min-height:32px}
+#preview.shot-dialog .shot-picker button{width:32px;height:32px;font-size:13px}
+@media(max-width:600px){
+ #preview.shot-dialog{width:calc(100vw - 20px);height:calc(100dvh - 32px);max-height:calc(100dvh - 32px);padding:14px 12px;border-radius:20px}
+ #preview.shot-dialog .dialog-heading h2{font-size:23px}
+ #preview.shot-dialog .close{font-size:16px}
+ #preview.shot-dialog .shot-description{font-size:12px}
+ #preview.shot-dialog .shot-controls{font-size:12px;gap:6px}
+ #preview.shot-dialog .shot-controls button{padding:8px 10px}
+}
+@media(max-height:500px){
+ #preview.shot-dialog{height:calc(100dvh - 20px);max-height:calc(100dvh - 20px);padding:8px 16px}
+ #preview.shot-dialog .dialog-heading{min-height:28px;margin-bottom:2px}
+ #preview.shot-dialog .dialog-heading h2{font-size:22px}
+ #preview.shot-dialog .shot-description{font-size:11px;margin-bottom:4px}
+ #preview.shot-dialog .shot-controls{margin-top:4px;min-height:30px}
+ #preview.shot-dialog .shot-controls button{min-height:30px;padding:4px 12px}
+ #preview.shot-dialog .shot-picker{margin-top:4px;min-height:28px}
+ #preview.shot-dialog .shot-picker button{width:28px;height:28px}
+}

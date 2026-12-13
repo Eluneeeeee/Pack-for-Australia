@@ -1,0 +1,48 @@
+/* Scene position, checklist and controls can be restyled independently. */
+.declare-scene,.declare-items{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.declare-scene>img{display:block;width:100%;height:100%;object-fit:contain;user-select:none}
+.declare-items>img{position:absolute;object-fit:contain;user-select:none}
+.declaration-screen .pack-instructions{width:26.5625%}
+.declaration-screen .pack-back{min-width:13.54%;text-align:center}
+.declare-panel{position:absolute;left:59.270833%;top:15.925926%;width:37.708333%;height:70.185185%;padding:1.666667cqw 1.666667cqw 1.15cqw;background:rgb(255 248 239 / 90%);border-radius:1.666667cqw;box-shadow:0 .73cqw 1.05cqw #38233721;color:#23124e}
+.declare-panel h4{font-size:1.770833cqw;line-height:1.2;font-weight:950;margin:0 0 .8cqw .3125cqw}
+.declare-panel>p{margin:0 .3125cqw;font-size:1.25cqw;line-height:1.25;font-weight:650}
+.declare-list{display:flex;flex-direction:column;gap:.625cqw;margin:1.25cqw 0 1.55cqw;max-height:27.5cqw;overflow-y:auto}
+.declare-row{display:flex;align-items:center;gap:1.05cqw;min-height:3.958333cqw;padding:.35cqw 1.15cqw;flex:none;border:1.5px solid #eee5db;border-radius:.885417cqw;background:#ffffff87;cursor:pointer;transition:background .15s,border-color .15s}
+.declare-row.is-selected{background:#ece5f5eb;border-color:#aa99c3}
+.declare-row:hover{border-color:#aa99c3}
+.declare-row:focus-within{outline:3px solid #7c639b;outline-offset:2px}
+.declare-row>img{width:3.385417cqw;height:3.229167cqw;object-fit:contain;flex:none}
+.declare-row>span{font-size:1.458333cqw;font-weight:850;line-height:1.2}
+.declare-row>input{appearance:none;-webkit-appearance:none;flex:none;margin:0 0 0 auto;width:1.979167cqw;height:1.979167cqw;border:2px solid #afa2b9;border-radius:.520833cqw;background:#fffdf9;cursor:pointer;position:relative}
+.declare-row>input:checked{background:#23124e;border-color:#23124e}
+.declare-row>input:checked::after{content:'';position:absolute;left:27%;top:10%;width:30%;height:55%;border:solid #fff8ef;border-width:0 .18cqw .18cqw 0;transform:rotate(45deg)}
+.declare-panel .declare-selected{font-size:1.197917cqw;font-weight:800;margin-bottom:.7cqw}
+.declare-panel .declare-note{font-size:1.09375cqw;color:#74677e}
+.declare-caption{position:absolute;left:3.020833%;bottom:2.314815%;margin:0;padding:.7cqw 1.2cqw;border-radius:99px;background:#fff8efad;font-size:1.197917cqw;font-weight:800}
+.declare-feedback{position:absolute;right:3.020833%;bottom:10%;margin:0;padding:.6cqw 1.2cqw;background:#fff8efed;border-radius:99px;font-size:1.1cqw;font-weight:800;z-index:4}
+@media(max-width:700px){
+ .game-area[data-game-phase][data-game-phase='ready'][data-packing-view='declare']{aspect-ratio:3/5}
+ .declaration-screen{background:#edddca}
+ .declaration-screen .pack-back{font-size:12px;min-width:0}
+ .declaration-screen .pack-count{font-size:12px}
+ .declaration-screen .pack-instructions{top:10%;width:92%;left:4%}
+ .declaration-screen .pack-instructions h3{font-size:20px;white-space:normal}
+ .declare-scene{top:20%;height:33.75%}
+ .declare-panel{top:53%;left:4%;width:92%;height:31%;padding:10px 12px;border-radius:16px}
+ .declare-panel h4{font-size:16px;margin:0 0 4px}
+ .declare-panel>p{font-size:11px;margin:0}
+ .declare-list{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:7px 0;max-height:calc(100% - 78px)}
+ .declare-row{gap:5px;min-height:35px;padding:4px 6px;border-radius:9px}
+ .declare-row>img{width:26px;height:26px}
+ .declare-row>span{font-size:11px}
+ .declare-row>input{width:19px;height:19px;border-radius:5px}
+ .declare-row>input:checked::after{border-width:0 2px 2px 0}
+ .declare-panel .declare-selected{font-size:11px;margin-bottom:3px}
+ .declare-panel .declare-note{font-size:10px}
+ .declare-caption{display:none}
+ .declaration-screen .pack-progress{bottom:9.3%;min-height:30px;font-size:12px}
+ .declaration-screen .pack-continue{bottom:2%;min-height:38px;padding:8px 12px;font-size:15px}
+ .declare-feedback{bottom:15%;font-size:12px;padding:8px 12px;max-width:92%}
+}
+@media(prefers-reduced-motion:reduce){.declare-row{transition:none}}

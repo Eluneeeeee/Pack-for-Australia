@@ -1,0 +1,33 @@
+/* Independent ending skin. Journey artwork can be replaced with animation later. */
+.ending-screen{position:absolute;inset:0;z-index:4;color:#23124e;overflow:hidden;background:transparent}
+.learn-screen.is-departing .learn-panel,.learn-screen.is-departing .pack-instructions,.learn-screen.is-departing .pack-back,.learn-screen.is-departing .pack-progress,.learn-screen.is-departing .pack-continue{opacity:0;transition:opacity .22s ease-out}
+.learn-screen.is-departing .learn-hit::before,.learn-screen.is-departing .learn-hit-label{display:none}
+.ending-canvas,.ending-finish,.ending-art{position:absolute;inset:0;width:100%;height:100%}
+.ending-canvas{object-fit:contain;pointer-events:none}
+.ending-finish{background:#c3eafa}
+.ending-art{object-fit:cover;pointer-events:none;user-select:none}
+.ending-copy{position:absolute;top:8.5%;left:5%;width:90%;text-align:center}
+.ending-copy h3{margin:0;font-family:Nunito,'Segoe UI',sans-serif;font-size:5.2cqw;font-weight:1000;line-height:1.16;letter-spacing:-.09cqw;color:#23124e}
+.ending-copy p{margin:.3cqw 0 0;font-size:2.45cqw;font-weight:900;line-height:1.2}
+.ending-actions{position:absolute;top:84.5%;left:0;width:100%;display:flex;justify-content:center;gap:1.7cqw}
+.ending-actions button{min-width:18%;padding:1.2cqw 2.2cqw;border:1px solid #fff8efaa;border-radius:999px;font-family:inherit;font-size:1.95cqw;font-weight:950;color:#23124e;line-height:1.2;box-shadow:0 .35cqw 0 #ab7c3033,0 .6cqw 1.2cqw #80582118;transition:transform .15s}
+.ending-replay{background:#ffe27a}.ending-home{background:#fff8efcf}
+.ending-actions button:hover{transform:translateY(-2px)}.ending-actions button:active{transform:translateY(1px)}
+.ending-actions button:focus-visible,.ending-skip:focus-visible{outline:3px solid #6141b7;outline-offset:4px}
+.ending-skip{position:absolute;right:3%;top:5%;padding:.6cqw 1.2cqw;border:0;border-radius:99px;background:#fff8efd9;color:#23124e;font-size:1.3cqw;font-weight:850}
+.ending-loading{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);padding:.6cqw 1.3cqw;border-radius:99px;background:#fff8efed;font-size:1.4cqw;font-weight:800;white-space:nowrap}
+/* Natural arrival reveals copy after the art; skip shows controls immediately. */
+.ending-finish.is-staged .ending-copy{animation:ending-reveal .35s ease-out var(--ending-copy-delay,.2s) both}
+.ending-finish.is-staged .ending-actions{animation:ending-controls .3s ease-out var(--ending-actions-delay,.5s) both}
+@keyframes ending-reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ending-controls{from{opacity:0;transform:translateY(10px);visibility:hidden}to{opacity:1;transform:translateY(0);visibility:visible}}
+@media(max-width:700px){
+ .game-area[data-packing-view='ending']{aspect-ratio:4/5}
+ .ending-screen{background:#c3eafa}.ending-canvas{height:auto;aspect-ratio:16/9;top:22%}
+ .ending-art{top:22%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:center}
+ .ending-copy{top:6%}.ending-copy h3{font-size:8cqw}.ending-copy p{font-size:4.5cqw;margin-top:2cqw}
+ .ending-actions{top:auto;bottom:6%;gap:3cqw;padding:0 5%;box-sizing:border-box}
+ .ending-actions button{flex:1;min-height:44px;font-size:4.1cqw;padding:12px 5px}
+ .ending-loading{font-size:13px;bottom:12%;padding:8px 12px}.ending-skip{font-size:13px;padding:9px 12px}
+}
+@media(prefers-reduced-motion:reduce){.ending-finish.is-staged .ending-copy,.ending-finish.is-staged .ending-actions{animation:none}.ending-actions button{transition:none}}
