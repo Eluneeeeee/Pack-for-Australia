@@ -23,4 +23,8 @@ An individual COMP5415 multimedia project by **Yaqing Tang** at the University o
 
 Open `index.html` in Chrome or Edge with the project folder intact. To test over HTTP, run `python3 -m http.server 3000 --bind 127.0.0.1` in the repository root and visit <http://127.0.0.1:3000/>.
 
-The site uses HTML, CSS and JavaScript with local media. No build step or API key is required. GitHub Pages serves the root of `main`. The bundled Nunito font is distributed under the [SIL Open Font License](assets/Nunito-OFL.txt).
+The site uses HTML, CSS and JavaScript with local media. No build step or API key is required. The bundled Nunito font is distributed under the [SIL Open Font License](assets/Nunito-OFL.txt).
+
+## Publish updates
+
+GitHub Pages serves the root of the `gh-pages` branch. After testing a commit on `main`, a maintainer can run `git push origin main main:gh-pages` to publish the same revision to both branches.
